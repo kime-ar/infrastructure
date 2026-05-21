@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nokoko
+      POSTGRES_PASSWORD: nokoko
+      POSTGRES_DB: nokoko
+    ports:
+      - "5432:5432"
+    volumes:
+      - /data/docker/postgres:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - /data/docker/redis:/data
+
+  minio:
+    image: minio/minio
+    container_name: minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: nokoko
+      MINIO_ROOT_PASSWORD: nokoko1234
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - /data/docker/minio:/data
+
+  mailpit:
+    image: axllent/mailpit
+    container_name: mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    volumes:
+      - /data/docker/mailpit:/data
